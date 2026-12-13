@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "WOTS+C constant-sum codewords: exact exposure invariant and incomparability",
+  "claim": "For equal-length digit lists, exposure d e + digitSum d = exposure e d + digitSum e (WotsC.exposure_add_digitSum). Hence distinct constant-sum codewords — the WOTS+C encoding used by leanSPHINCS/SPHINCS- — have exposure at least 1 in each direction (WotsC.exposure_pos_of_ne): reaching one codeword from another's revealed chain values requires walking at least one hash chain backwards. Qualitative form: some digit strictly decreases and some strictly increases (WotsC.exists_lt_and_gt_of_ne). Lean core only, no imports; axioms exactly propext, Classical.choice, Quot.sound.",
+  "novelty": "Exact quantitative exposure invariant for constant-sum codewords, formalized from scratch in Lean core; prior track results cover minimum-exposure codewords and (b,v,T) exposure laws, this isolates the pairwise incomparability invariant in a dependency-free bundle reusable by WOTS+C/FORS+C security arguments.",
+  "prior_art": [
+    {
+      "reference": "WOTS+C constant-sum encoding as used in SPHINCS-/leanSPHINCS",
+      "relationship": "Encoding model formalized here; known scheme, new dependency-free Lean invariant."
+    },
+    {
+      "reference": "track pr-118 exact r-codeword exposure",
+      "relationship": "Related exposure law with a different statement; this isolates pairwise incomparability."
+    }
+  ],
+  "research_direction": "WOTS+C / FORS+C encoding security foundations",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://ethpq.org",
+        "title": "ETHPQ post-quantum signatures track brief",
+        "authors": [
+          "GenLayer Foundation"
+        ],
+        "relationship": "Track brief defining the WOTS+C constant-sum encoding model formalized in this submission.",
+        "priority_evidence": "Track brief published on ethpq.org before this submission; encoding fact is known, formalization is the contribution."
+      }
+    ],
+    "discovery_basis": "Formalization of a known encoding fact; prior-art check against merged track results was limited (GitHub API rate-limit), pr-118 is the closest related result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-constant-sum-exposure.json",
+    "reproduce": "Lean 4.36.0, compile bundle source as a single file; no imports, no sorry; #print axioms WotsC.exposure_pos_of_ne gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x410f6359e1a280Ef043441d2b5B7AF63CD03A009",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization for JR (GitHub jokoae12), reviewed locally with pinned Lean 4.36.0."
+  },
+  "limitations": "Combinatorial encoding lemma only; no hash-function security reduction, no parameter instantiation (w, l, T), no QROM bound. Distinctness and equal digit sum are hypotheses, not derived from a grinding procedure."
+}
